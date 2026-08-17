@@ -1,0 +1,521 @@
+/* ============================================
+   Beyond the Big Bang — Book Styles
+   Print-ready CSS for 6×9 inch trade paperback
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap');
+
+/* ---- Page Setup ---- */
+@page {
+  size: 6in 9in;
+  margin: 0.85in 0.75in;
+}
+
+@page :left {
+  margin-left: 0.85in;
+  margin-right: 0.7in;
+}
+
+@page :right {
+  margin-left: 0.7in;
+  margin-right: 0.85in;
+}
+
+/* ---- Root & Body ---- */
+:root {
+  --color-text: #1a1a1a;
+  --color-heading: #0d0d0d;
+  --color-accent: #2c3e6b;
+  --color-accent-light: #4a6fa5;
+  --color-muted: #555555;
+  --color-rule: #cccccc;
+  --color-bg: #ffffff;
+  --font-body: 'Merriweather', 'Georgia', serif;
+  --font-heading: 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 11pt;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.72;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  width: 6in;
+  margin: 0 auto;
+}
+
+/* ---- Typography ---- */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  line-height: 1.25;
+  page-break-after: avoid;
+}
+
+p {
+  margin-bottom: 0.75em;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  orphans: 3;
+  widows: 3;
+}
+
+p + p {
+  text-indent: 1.5em;
+  margin-top: 0;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.75em 1.2em;
+  border-left: 3px solid var(--color-accent);
+  font-style: italic;
+  color: var(--color-muted);
+  background: #f8f9fa;
+  page-break-inside: avoid;
+}
+
+blockquote p {
+  text-indent: 0;
+  margin-bottom: 0.5em;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+blockquote cite {
+  display: block;
+  text-align: right;
+  font-size: 0.85em;
+  margin-top: 0.5em;
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+em {
+  font-style: italic;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* ---- Links ---- */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* ---- Lists ---- */
+ul, ol {
+  margin: 0.75em 0 0.75em 1.5em;
+}
+
+li {
+  margin-bottom: 0.35em;
+}
+
+li p {
+  text-indent: 0;
+}
+
+/* ---- Horizontal Rules ---- */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+  margin: 2em auto;
+  width: 40%;
+}
+
+/* ---- Decorative Section Break ---- */
+.section-break {
+  text-align: center;
+  margin: 2em 0;
+  font-size: 1.2em;
+  color: var(--color-accent);
+  letter-spacing: 0.5em;
+}
+
+/* ============================================
+   TITLE PAGE
+   ============================================ */
+.title-page {
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 7.3in;
+  text-align: center;
+  padding: 0;
+}
+
+.title-page .book-title {
+  font-family: var(--font-heading);
+  font-size: 2.4em;
+  font-weight: 800;
+  color: var(--color-heading);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.25em;
+}
+
+.title-page .book-subtitle {
+  font-family: var(--font-heading);
+  font-size: 1.15em;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-accent);
+  margin-bottom: 2.5em;
+  letter-spacing: 0.03em;
+}
+
+.title-page .ornament {
+  font-size: 1.8em;
+  color: var(--color-accent);
+  margin-bottom: 2.5em;
+  letter-spacing: 0.3em;
+}
+
+.title-page .author-name {
+  font-family: var(--font-sans);
+  font-size: 1.15em;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* ============================================
+   COPYRIGHT PAGE
+   ============================================ */
+.copyright-page {
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 7.3in;
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.copyright-page p {
+  text-align: left;
+  text-indent: 0;
+  margin-bottom: 0.5em;
+}
+
+/* ============================================
+   TABLE OF CONTENTS
+   ============================================ */
+.toc {
+  page-break-after: always;
+}
+
+.toc h2 {
+  font-size: 1.8em;
+  text-align: center;
+  margin-bottom: 1.5em;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.toc-part {
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-top: 1.5em;
+  margin-bottom: 0.4em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.toc-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3em 0;
+  font-family: var(--font-sans);
+  font-size: 0.95em;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.toc-entry:hover {
+  color: var(--color-accent);
+}
+
+.toc-chapter-num {
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-right: 0.6em;
+  min-width: 1.2em;
+}
+
+.toc-chapter-title {
+  flex: 1;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-rule);
+  margin: 0 0.5em;
+  min-width: 1em;
+}
+
+/* ============================================
+   PART PAGES
+   ============================================ */
+.part-page {
+  page-break-before: always;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 7.3in;
+  text-align: center;
+}
+
+.part-page .part-number {
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  margin-bottom: 1em;
+}
+
+.part-page .part-title {
+  font-family: var(--font-heading);
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.2;
+  margin-bottom: 1em;
+}
+
+.part-page .part-ornament {
+  font-size: 1.5em;
+  color: var(--color-accent);
+  letter-spacing: 0.3em;
+}
+
+/* ============================================
+   CHAPTER PAGES
+   ============================================ */
+.chapter {
+  page-break-before: always;
+}
+
+.chapter-header {
+  text-align: center;
+  margin-bottom: 2.5em;
+  padding-top: 1.5in;
+}
+
+.chapter-header .chapter-number {
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  margin-bottom: 0.8em;
+  display: block;
+}
+
+.chapter-header .chapter-title {
+  font-family: var(--font-heading);
+  font-size: 1.85em;
+  font-weight: 700;
+  color: var(--color-heading);
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+.chapter-header .chapter-ornament {
+  display: block;
+  font-size: 1.2em;
+  color: var(--color-accent);
+  letter-spacing: 0.3em;
+  margin-top: 0.8em;
+}
+
+.chapter-body {
+  margin-top: 0;
+}
+
+.chapter-body h3 {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+  page-break-after: avoid;
+}
+
+.chapter-body h3 + p {
+  text-indent: 0;
+}
+
+.chapter-body > p:first-child {
+  text-indent: 0;
+}
+
+/* First letter drop cap for chapter openings */
+.chapter-body > p:first-child::first-letter {
+  font-family: var(--font-heading);
+  font-size: 3.2em;
+  font-weight: 700;
+  float: left;
+  line-height: 0.85;
+  margin-right: 0.08em;
+  margin-top: 0.05em;
+  color: var(--color-accent);
+}
+
+/* ---- Epigraph ---- */
+.epigraph {
+  margin: 0 1em 2em 1em;
+  font-style: italic;
+  color: var(--color-muted);
+  text-align: center;
+  font-size: 0.95em;
+}
+
+.epigraph p {
+  text-align: center;
+  text-indent: 0;
+}
+
+.epigraph .attribution {
+  font-style: normal;
+  font-size: 0.85em;
+  margin-top: 0.3em;
+  color: var(--color-accent);
+}
+
+/* ============================================
+   GLOSSARY
+   ============================================ */
+.glossary {
+  page-break-before: always;
+}
+
+.glossary-header {
+  text-align: center;
+  margin-bottom: 2em;
+  padding-top: 1.5in;
+}
+
+.glossary-header h2 {
+  font-size: 1.85em;
+  font-weight: 700;
+}
+
+.glossary dl {
+  margin: 0;
+}
+
+.glossary dt {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-top: 0.8em;
+  font-size: 0.95em;
+}
+
+.glossary dd {
+  margin-left: 0;
+  margin-bottom: 0.4em;
+  font-size: 0.92em;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.glossary dd p {
+  text-indent: 0;
+  text-align: left;
+}
+
+/* ============================================
+   ABOUT THE AUTHOR
+   ============================================ */
+.about-author {
+  page-break-before: always;
+}
+
+.about-author-header {
+  text-align: center;
+  margin-bottom: 2em;
+  padding-top: 1.5in;
+}
+
+.about-author-header h2 {
+  font-size: 1.85em;
+  font-weight: 700;
+}
+
+.about-author .author-bio {
+  font-size: 0.95em;
+  line-height: 1.7;
+}
+
+.about-author .author-bio p {
+  text-indent: 0;
+  margin-bottom: 1em;
+}
+
+/* ============================================
+   PRINT OPTIMIZATIONS
+   ============================================ */
+@media print {
+  body {
+    width: auto;
+  }
+  
+  .title-page,
+  .copyright-page,
+  .toc,
+  .part-page,
+  .chapter,
+  .glossary,
+  .about-author {
+    page-break-before: always;
+  }
+
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  blockquote, figure, table {
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "beyond-the-big-bang-book",
+  "version": "1.0.0",
+  "description": "PDF generation for Beyond the Big Bang by Ram Awasthi",
+  "scripts": {
+    "generate-pdf": "node generate_pdf.js"
+  },
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "cheerio": "^1.2.0",
+    "epub-gen-memory": "^1.1.2",
+    "html-to-docx": "^1.8.0",
+    "puppeteer-core": "^23.0.0"
+  }
+}
